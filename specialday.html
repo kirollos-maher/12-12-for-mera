@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12/12 ❤️</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+    
+    <!-- خطوط جوجل (خط للكتابة اليدوية وخط للقراءة) -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cairo:wght@400;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة animate.css للحركات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Cairo', sans-serif; background-color: #0d0d0d; overflow-x: hidden; color: #fff; }
+        
+        /* شاشة البداية */
+        #start-screen {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(circle, #2a0000, #000);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 100; transition: opacity 1s ease;
+        }
+        #start-screen h1 { font-family: 'Playfair Display', serif; color: #ff4d4d; font-size: 3rem; margin-bottom: 20px; text-align: center; text-shadow: 0 0 10px #ff0000; }
+        .envelope-btn {
+            background: #ff4d4d; color: white; border: none; padding: 15px 40px; font-size: 1.2rem; border-radius: 30px; cursor: pointer; font-weight: bold; box-shadow: 0 0 15px #ff0000; transition: 0.3s;
+        }
+        .envelope-btn:hover { transform: scale(1.1); background: #ff1a1a; }
+
+        /* شاشة الباسورد */
+        #password-screen {
+            display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.9); z-index: 90; justify-content: center; align-items: center; flex-direction: column;
+        }
+        .pass-box { background: #1a1a1a; padding: 40px; border-radius: 15px; border: 2px solid #ff4d4d; text-align: center; box-shadow: 0 0 30px rgba(255,0,0,0.3); }
+        .pass-box h2 { color: #ffcccc; margin-bottom: 20px; font-size: 1.2rem; }
+        .pass-box input { padding: 10px; font-size: 1.2rem; border-radius: 8px; border: 1px solid #ff4d4d; background: #333; color: white; width: 100%; margin-bottom: 15px; outline: none; text-align: center; }
+        .pass-box button { background: #ff4d4d; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 1.1rem; width: 100%; font-weight: bold; }
+        .error-msg { color: #ff8080; font-size: 0.9rem; margin-top: 10px; display: none; }
+
+        /* شاشة الأنيميشن السينمائي */
+        #cinematic-screen {
+            display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: #000; z-index: 80; justify-content: center; align-items: center; flex-direction: column; overflow: hidden;
+        }
+        .fire-text {
+            font-size: 3rem; color: #ff3300; font-weight: bold; opacity: 0; font-family: 'Playfair Display', serif;
+            text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000, 0 0 80px #ff0000;
+            animation: burnEffect 3s forwards;
+        }
+        @keyframes burnEffect {
+            0% { opacity: 0; transform: scale(0.8); filter: blur(10px); }
+            30% { opacity: 1; filter: blur(0); transform: scale(1); }
+            70% { opacity: 1; text-shadow: 0 0 30px #ff0000, 0 0 60px #ff0000; }
+            100% { opacity: 0; transform: scale(1.5); filter: blur(20px); }
+        }
+
+        /* المحتوى الرئيسي */
+        #main-content { display: none; width: 100%; min-height: 100vh; padding: 40px 20px; flex-direction: column; align-items: center; background: linear-gradient(180deg, #0d0d0d, #1a0000); }
+        
+        /* اليافطة */
+        .signboard {
+            background: url('https://www.transparenttextures.com/patterns/wood-pattern.png'), #8B4513; /* خشب */
+            border: 10px solid #5c2e0e; border-radius: 15px; padding: 30px; margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8), inset 0 0 20px rgba(0,0,0,0.5);
+            max-width: 800px; width: 100%; text-align: center; position: relative;
+        }
+        .signboard::before { content: ''; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; background: #555; border-radius: 50%; box-shadow: 0 0 10px #000; }
+        .signboard p {
+            font-family: 'Caveat', cursive; font-size: 2.2rem; color: #fff; line-height: 1.5;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        /* تأثير الهالة للكلمات */
+        .glow-word {
+            color: #ffeb3b; text-shadow: 0 0 10px #ffeb3b, 0 0 20px #ffeb3b, 0 0 30px #ff9800;
+            font-weight: bold; display: inline-block; animation: pulseGlow 1.5s infinite alternate;
+        }
+        @keyframes pulseGlow { from { text-shadow: 0 0 10px #ffeb3b; } to { text-shadow: 0 0 25px #ffeb3b, 0 0 40px #ff9800; } }
+
+        /* لوحة الصور (Board) */
+        .photo-board {
+            background: url('https://www.transparenttextures.com/patterns/cork-board.png'), #c19a6b;
+            padding: 40px; 
+            border: 15px solid #5c3a21; 
+            border-radius: 10px; 
+            margin: 40px 0;
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+            gap: 25px; /* مسافة أكبر شوية بين الصور */
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7); 
+            max-width: 900px; 
+            width: 100%; 
+            position: relative;
+        }
+
+        .polaroid {
+            background: white; 
+            padding: 12px 12px 45px 12px; /* مساحة بيضاء من تحت عشان تبان زي بولارويد حقيقي */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease; 
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 220px;
+        }
+
+        /* تدوير عشوائي بسيط للصور عشان تبان طبيعية */
+        .polaroid:nth-child(odd) { transform: rotate(-3deg); }
+        .polaroid:nth-child(even) { transform: rotate(3deg); }
+        .polaroid:hover { transform: scale(1.1) rotate(0deg); z-index: 10; }
+
+        .polaroid img { 
+            width: 100%; 
+            max-width: 200px;
+            height: auto; /* السطر ده اللي بيخلي الصورة تاخد طولها الطبيعي من غير قص */
+            max-height: 250px; 
+            object-fit: contain; /* بيخلي الصورة تظهر كاملة جوه المربع */
+            display: block; 
+        }
+
+        .pin { 
+            position: absolute; 
+            top: -10px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            width: 22px; 
+            height: 22px; 
+            background: #e60000; 
+            border-radius: 50%; 
+            box-shadow: 0 3px 5px rgba(0,0,0,0.6); 
+            z-index: 5; /* عشان الدبوس يبان فوق الصورة */
+        }
+
+        /* الورقة الأخيرة */
+        .letter-paper {
+            background: #fdfbf7; padding: 50px 40px; max-width: 800px; width: 100%;
+            margin: 40px 0 100px 0; border-radius: 5px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative; background-image: repeating-linear-gradient(transparent, transparent 29px, #e0e0e0 30px);
+            background-position: 0 10px;
+        }
+        .letter-paper p {
+            font-family: 'Caveat', cursive; font-size: 2rem; color: #1a1a1a; line-height: 1.5;
+            /* يمكنك تغيير الخط هنا إلى 'Cairo' إذا أردت الكتابة بالعربية بخط واضح */
+        }
+
+        /* زر التمرير */
+        .scroll-down-btn {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            background: rgba(255, 77, 77, 0.8); color: white; border: none; padding: 10px 20px;
+            border-radius: 20px; cursor: pointer; font-size: 1rem; z-index: 50; display: none;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);} 40% {transform: translateX(-50%) translateY(-10px);} 60% {transform: translateX(-50%) translateY(-5px);} }    
+    </style>
+</head>
+<body>
+
+    <!-- شاشة البداية -->
+    <div id="start-screen">
+        <h1 class="animate__animated animate__fadeInDown">I love You My Special One Mera</h1>
+        <button class="envelope-btn animate__animated animate__pulse animate__infinite" onclick="showPasswordScreen()">افتحي الجواب 💌</button>
+    </div>
+
+    <!-- شاشة الباسورد -->
+    <div id="password-screen">
+        <div class="pass-box animate__animated animate__zoomIn">
+            <h2>آخر مرة كان اسم بناديكي بيه.. المرادي اكتبي تاريخ أول يوم اتقابلنا فيه 💖</h2>
+            <input type="date" id="dateInput">
+            <button onclick="checkPassword()">شوفي كدا</button>
+            <p class="error-msg" id="errorMsg">التاريخ غلط يا عسل.. فكري تاني 🥺</p>
+        </div>
+    </div>
+
+    <!-- شاشة الأنيميشن السينمائي -->
+    <div id="cinematic-screen">
+        <h1 class="fire-text">بحبك ❤️</h1>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div id="main-content">
+        
+        <!-- اليافطة -->
+        <div class="signboard animate__animated animate__fadeInUp">
+            <p>
+                النهارده <span class="glow-word">12/12</span> يوم مميز جداً.. <br>
+                داخلين علي سنة كاملة من أول يوم اتكلمنا فيه.. <br>
+                وكل يوم بيعدي بحبك فيه أكتر. <br>
+                أنتي <span class="glow-word">أجمل حاجة</span> حصلتلي.
+            </p>
+        </div>
+
+        <!-- لوحة الصور -->
+        <div class="photo-board animate__animated animate__fadeInUp">
+            <!-- ضع روابط صورك هنا بدلاً من image1.jpg -->
+            <div class="polaroid"><div class="pin"></div><img src="1.jpeg" alt="صورة 1" onerror="this.src='https://via.placeholder.com/200?text=صورتنا+هنا'"></div>
+            <div class="polaroid"><div class="pin"></div><img src="2.jpeg" alt="صورة 2" onerror="this.src='https://via.placeholder.com/200?text=صورتنا+هنا'"></div>
+            <div class="polaroid"><div class="pin"></div><img src="3.jpeg" alt="صورة 3" onerror="this.src='https://via.placeholder.com/200?text=صورتنا+هنا'"></div>
+            <div class="polaroid"><div class="pin"></div><img src="4.jpeg" alt="صورة 4" onerror="this.src='https://via.placeholder.com/200?text=صورتنا+هنا'"></div>
+            <div class="polaroid"><div class="pin"></div><img src="5.jpeg" alt="صورة 5" onerror="this.src='https://via.placeholder.com/200?text=صورتنا+هنا'"></div>  
+            <div class="polaroid"><div class="pin"></div><img src="6.jpeg" alt="صورة 6" onerror="this.src='https://via.placeholder.com/200?text=صورتنا+هنا'"></div>
+            <div class="polaroid"><div class="pin"></div><img src="7.jpeg" alt="صورة 7" onerror="this.src='https://via.placeholder.com/200?text=صورتنا+هنا'"></div>
+            <div class="polaroid"><div class="pin"></div><img src="8.jpeg" alt="صورة 8" onerror="this.src='https://via.placeholder.com/200?text=صورتنا+هنا'"></div>
+            <div class="polaroid"><div class="pin"></div><img src="9.jpeg" alt="صورة 9" onerror="this.src='https://via.placeholder.com/200?text=صورتنا+هنا'"></div>
+            <div class="polaroid"><div class="pin"></div><img src="10.jpeg" alt="صورة 10" onerror="this.src='https://via.placeholder.com/200?text=صورتنا+هنا'"></div>
+            <div class="polaroid"><div class="pin"></div><img src="11.jpeg" alt="صورة 11" onerror="this.src='https://via.placeholder.com/200?text=صورتنا+هنا'"></div>          
+            <div class="polaroid"><div class="pin"></div><img src="12.jpeg" alt="صورة 12" onerror="this.src='https://via.placeholder.com/200?text=صورتنا+هنا'"></div>
+            <div class="polaroid"><div class="pin"></div><img src="13.jpeg" alt="صورة 13" onerror="this.src='https://via.placeholder.com/200?text=صورتنا+هنا'"></div>
+            <div class="polaroid"><div class="pin"></div><img src="14.jpeg" alt="صورة 14" onerror="this.src='https://via.placeholder.com/200?text=صورتنا+هنا'"></div>
+            <div class="polaroid"><div class="pin"></div><img src="15.jpeg" alt="صورة 15" onerror="this.src='https://via.placeholder.com/200?text=صورتنا+هنا'"></div>
+        </div>
+
+        <!-- الورقة الأخيرة -->
+        <div class="letter-paper animate__animated animate__fadeInUp">
+            <p>
+                هلو مرمورتي<br><br>
+                عايزك دايما مبسوطه وجميله كدا<br>
+                 ومفيش اي حاجه مضيفاكي وبعدين دا مش وقت نكد يماما ورانا فاينالز<br>
+                  وبجد يعني مبحبش اشوفك زعلانه خالص ولا متضايقه يروحي <br>
+                  اتبسطي عشان النهارده يوم مميز زيك.<br><br>
+                Happy 12/12 ❤️
+            </p>
+        </div>
+
+    </div>
+
+    <!-- زر التمرير لأسفل -->
+    <button class="scroll-down-btn" id="scrollBtn" onclick="scrollToNext()">انزل تحت 👇</button>
+
+    <script>
+        // التاريخ الصحيح (سنة 2024 بناءً على توضيحي في الأعلى)
+        const CORRECT_DATE = "2025-12-29"; 
+
+        function showPasswordScreen() {
+            document.getElementById('start-screen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('start-screen').style.display = 'none';
+                document.getElementById('password-screen').style.display = 'flex';
+            }, 1000);
+        }
+
+        function checkPassword() {
+            const enteredDate = document.getElementById('dateInput').value;
+            if (enteredDate === CORRECT_DATE) {
+                document.getElementById('password-screen').style.display = 'none';
+                startCinematic();
+            } else {
+                document.getElementById('errorMsg').style.display = 'block';
+            }
+        }
+
+        function startCinematic() {
+            const cinematic = document.getElementById('cinematic-screen');
+            cinematic.style.display = 'flex';
+            
+
+            // بعد 5 ثواني، ننتقل للمحتوى الرئيسي
+            setTimeout(() => {
+                cinematic.style.opacity = '0';
+                setTimeout(() => {
+                    cinematic.style.display = 'none';
+                    document.getElementById('main-content').style.display = 'flex';
+                    document.getElementById('scrollBtn').style.display = 'block';
+                }, 1000);
+            }, 5000);
+        }
+
+        // زر التمرير
+        let scrollCount = 0;
+        function scrollToNext() {
+            const sections = document.querySelectorAll('.signboard, .photo-board, .letter-paper');
+            if (scrollCount < sections.length) {
+                sections[scrollCount].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                scrollCount++;
+            }
+            if(scrollCount >= sections.length) {
+                document.getElementById('scrollBtn').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
